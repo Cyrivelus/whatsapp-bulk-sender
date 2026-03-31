@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Envoi WhatsApp groupé</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- En-tête -->
+      <header>
+        <h1>📲 Envoi WhatsApp groupé</h1>
+        <p class="subtitle">
+          Envoyez un message à plusieurs clients en un seul clic
+        </p>
+      </header>
+
+      <!-- Statut connexion -->
+      <div class="card" id="connectionCard">
+        <h2>Connexion WhatsApp</h2>
+        <div id="statusBar" class="status-bar status-loading">
+          ⏳ Vérification de la connexion...
+        </div>
+        <div
+          id="qrContainer"
+          style="display: none; text-align: center; margin-top: 16px"
+        >
+          <p>Scannez ce QR code avec WhatsApp sur votre téléphone :</p>
+          <img
+            id="qrImage"
+            src=""
+            alt="QR Code"
+            style="max-width: 250px; border-radius: 12px"
+          />
+        </div>
+      </div>
+
+      <!-- Formulaire d'envoi -->
+      <div class="card" id="sendCard">
+        <h2>Composer le message</h2>
+
+        <!-- Numéros -->
+        <div class="field">
+          <label for="numbersInput">
+            📞 Numéros de téléphone
+            <span class="hint"
+              >Un numéro par ligne — format 6XXXXXXXX ou +2376XXXXXXXX</span
+            >
+          </label>
+          <textarea
+            id="numbersInput"
+            placeholder="695123456
+698765432
++237670000001"
+            rows="8"
+          ></textarea>
+          <div class="counter" id="numbersCounter">0 numéro(s)</div>
+        </div>
+
+        <!-- Message -->
+        <div class="field">
+          <label for="messageInput">
+            💬 Message à envoyer
+            <span class="hint"
+              >Ce message sera envoyé à tous les numéros ci-dessus</span
+            >
+          </label>
+          <textarea
+            id="messageInput"
+            placeholder="Bonjour, nous vous rappelons que votre paiement est en attente. Merci de régulariser votre situation."
+            rows="5"
+          ></textarea>
+          <div class="counter" id="charCounter">0 caractère(s)</div>
+        </div>
+
+        <!-- Bouton d'envoi -->
+        <button id="sendBtn" class="btn-send" disabled>Envoyer à tous</button>
+      </div>
+
+      <!-- Progression -->
+      <div class="card" id="progressCard" style="display: none">
+        <h2>Progression de l'envoi</h2>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-stats">
+          <span class="stat-sent"
+            >✅ Envoyés : <strong id="statSent">0</strong></span
+          >
+          <span class="stat-failed"
+            >❌ Échecs : <strong id="statFailed">0</strong></span
+          >
+          <span class="stat-total"
+            >📊 Total : <strong id="statTotal">0</strong></span
+          >
+        </div>
+        <div id="progressMessage" class="progress-message">
+          Envoi en cours...
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,267 @@
+/* --- RESET & BASICS (Nettoyage de base) --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ws-green: #25d366;
+  --ws-dark-green: #075e54;
+  --ws-teal: #128c7e;
+  --bg-color: #f0f2f5;
+  --text-color: #1a1a1a;
+  --card-bg: #ffffff;
+  --accent-blue: #34b7f1; /* Bleu d'accentuation pour LinkedIn */
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  padding: 32px 16px; /* Plus d'espace aéré */
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Espace constant et plus grand entre les cartes */
+}
+
+/* --- 🌟 HEADER DYNAMIQUE (Glassmorphism) --- */
+header {
+  text-align: center;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.7); /* Effet verre */
+  backdrop-filter: blur(8px); /* Flou d'arrière-plan */
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+header h1 {
+  font-size: 2.2rem; /* Plus grand pour plus d'impact */
+  font-weight: 800;
+  color: var(--ws-dark-green);
+  letter-spacing: -0.015em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+header .subtitle {
+  color: #555;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* --- ✅ CARDS MODERNES (Soft Shadows) --- */
+.card {
+  background: var(--card-bg);
+  border-radius: 20px; /* Coins plus ronds */
+  padding: 32px; /* Plus d'espace interne */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04); /* Ombre plus douce et large */
+  border: 1px solid #f2f2f2;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Subtile animation au survol pour l'interactivité */
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  color: var(--ws-teal);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  position: relative;
+  font-weight: 700;
+  border-bottom: 2px solid #e8f5e9;
+}
+
+/* Soulignement d'accentuation plus court */
+.card h2::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ws-green), var(--ws-teal));
+  border-radius: 99px;
+}
+
+/* --- ⏳ ZONE DE CONNEXION --- */
+.status-bar {
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Status Loading - jaune d'avertissement doux */
+.status-loading {
+  background: #fff8e1;
+  color: #f57f17;
+  border: 1.5px solid #ffecb3;
+}
+
+/* --- 💬 ZONE COMPOSITEUR (La pièce maîtresse) --- */
+/* On applique une bordure d'accentuation sur le côté gauche */
+#composer-card {
+  border-left: 5px solid;
+  border-image: linear-gradient(180deg, var(--ws-green), var(--ws-teal)) 1;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+.field .hint {
+  display: block;
+  font-size: 0.82rem;
+  color: #777;
+  font-weight: 500;
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+/* TEXTAREA MODERNE */
+textarea {
+  width: 100%;
+  border: 2px solid #e0e0e0; /* Bordure plus visible */
+  border-radius: 14px; /* Coins plus ronds */
+  padding: 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  line-height: 1.6;
+  background-color: #fafafa; /* Léger gris de fond */
+}
+
+textarea:focus {
+  outline: none;
+  background-color: #ffffff; /* Fond blanc pur au focus */
+  border-color: var(--ws-green);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.1); /* Ombre colorée douce */
+}
+
+/* Counter stylisé */
+.counter {
+  text-align: right;
+  font-size: 0.82rem;
+  color: #888;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* --- 🚀 BOUTON D'ENVOI (Effet Dynamique) --- */
+.btn-send {
+  width: 100%;
+  padding: 18px; /* Plus grand */
+  background: linear-gradient(
+    135deg,
+    var(--ws-green) 0%,
+    var(--ws-teal) 100%
+  ); /* Dégradé */
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 16px; /* Coins plus ronds */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.04em;
+  text-transform: uppercase; /* Tout en majuscules */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-send:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(18, 140, 126, 0.4); /* Ombre de dégradé coloré */
+}
+
+.btn-send:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* --- 📊 BARRE DE PROGRESSION --- */
+.progress-bar-container {
+  height: 16px; /* Plus épaisse */
+  background: #f0f0f0;
+  border-radius: 99px; /* Coins totalement ronds */
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid #e0e0e0;
+}
+
+.progress-bar {
+  height: 100%;
+  /* Dégradé de progression dynamique */
+  background: linear-gradient(
+    90deg,
+    #34b7f1 0%,
+    var(--ws-green) 50%,
+    var(--ws-teal) 100%
+  );
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.progress-stats {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.progress-stats span {
+  font-size: 0.95rem;
+  color: #444;
+  font-weight: 600;
+}
+
+.progress-message {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #666;
+  font-style: italic;
+  font-weight: 500;
+}
